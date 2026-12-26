@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>EJ2</title>
+    </head>
+    <body>
+        <input type="text" id="texto" placeholder="ESCRIBE AQUI">
+        <span id="contador">0</span>
+        <script>
+            let texto=document.getElementById("texto");
+            let contador=document.getElementById("contador");
+            texto.oninput=function(){//el oninput hace que cada vez que algo cambie se muestre
+                contador.textContent=texto.value.length; //textconten: el texto qu hay escrito dentro de la etiqueta value: el texto que hay en la caja, length:los valores que tiene.
+            }
+        </script>
+    </body>
+</html>

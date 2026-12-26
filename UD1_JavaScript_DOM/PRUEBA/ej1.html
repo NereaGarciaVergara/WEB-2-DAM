@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>EJ1</title>
+    </head>
+    <body>
+        <span id="likes">0</span>
+        <button id="like">ME GUSTA</button>
+        <button id="reset">REINICIAR</button>
+        <script>
+            let likes=document.getElementById("likes");
+            let like=document.getElementById("like");
+            let reset=document.getElementById("reset");
+            let contador=0;
+
+            like.onclick=function(){
+                contador++;
+                likes.textContent=contador;
+                if(contador>=10){
+                    likes.style.color="red";
+                }
+            }
+            reset.onclick=function(){
+                contador=0;
+                likes.textContent=0;
+                likes.style.color="";
+            }
+
+        </script>
+    </body>
+</html>

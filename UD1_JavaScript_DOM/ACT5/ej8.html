@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>ej8</title>
+    </head>
+    <body>
+        <ul id="lista">
+            <li>PRINCIPIO</li>
+        </ul>
+        <button id="boton">PULSA</button>
+
+        <script>
+            let lista=document.getElementById("lista");
+            let boton=document.getElementById("boton");
+
+            boton.onclick=function(){
+                let li=document.createElement("li");
+                li.textContent="*";
+                let nuevoElemento=lista.firstChild;
+                lista.insertBefore(li, nuevoElemento);
+            }
+
+
+        </script>
+    </body>
+</html>

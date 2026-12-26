@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>ej9</title>
+    </head>
+    <body>
+        <ul id="lista">
+            <li>PRINCIPIO</li>
+        </ul>
+        <button id="boton1">PULSA PARA AÑADIR</button>
+        <button id="boton2">PULSA PARA ELIMINAR</button>
+
+        <script>
+            let lista=document.getElementById("lista");
+            let boton1=document.getElementById("boton1");
+            let boton2=document.getElementById("boton2");
+
+            boton1.onclick=function(){
+                let li=document.createElement("li");
+                li.textContent="*";
+                let nuevoElemento=lista.firstChild;//aqui ponemos que sea el primero
+                lista.insertBefore(li, nuevoElemento);
+            }
+
+            boton2.onclick=function(){
+                let ultimoelemento=lista.lastElementChild;//aqui ponemos que sea el ultimo
+                lista.removeChild(ultimoelemento);
+            }
+        </script>
+    </body>
+</html>

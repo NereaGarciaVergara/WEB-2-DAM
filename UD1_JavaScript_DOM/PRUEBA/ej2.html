@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>EJ2</title>
+    </head>
+    <body>
+        <form id="registro">
+            <label for="usuario">USUARIO</label>
+            <input id="usuario" type="text">
+            <label for="email">EMAIL</label>
+            <input id="email" type="text">
+            <label for="clave">CONTRASEÑA</label>
+            <input id="clave" type="password" maxlength="8">
+            <label for="repetir">REPETIR CONTRASEÑA</label>
+            <input id="repetir" type="password" maxlength="8">
+            <span id="contadorContraseña">0</span>
+            <button id="boton">ENVIAR</button>
+        </form>
+        <p id="mensaje"></p>
+        <script>
+            let registro=document.getElementById("registro");
+            let usuario=document.getElementById("usuario");
+            let email=document.getElementById("email");
+            let clave=document.getElementById("clave");
+            let repetir=document.getElementById("repetir");
+            let contadorContraseña=document.getElementById("contadorContraseña");
+            let contador=0;
+            let contador2=0;
+
+            clave.oninput=function(){
+                contador++;
+                contadorContraseña.textContent=contador;
+            }
+
+            repetir.oninput=function(){
+                contador2++;
+                contadorContraseña.textContent=contador2;
+            }
+
+            registro.onsubmit=function(event){
+                event.preventDefault();
+                let nombre=document.getElementById("usuario").value.trim();
+                let correo=document.getElementById("email").value.trim();
+                let cont1=document.getElementById("clave").value.trim();
+                let cont2=document.getElementById("repetir").value.trim();
+
+                if(nombre===""){
+                    mensaje.textContent="Tienes que introducir un nombre";
+                    mensaje.style.color="red";
+                }else if(!correo.includes("@")){
+                    mensaje.textContent="El correo tiene que tener @";
+                    mensaje.style.color="red";
+                }else if(cont1!=cont2){
+                    mensaje.textContent="Las contraseñas tienen que ser iguales";
+                    mensaje.style.color="red";
+                }else{
+                    mensaje.textContent="Bienvenido " +nombre;
+                    mensaje.style.color="green";
+                }
+            }
+        </script>
+    </body>
+</html>

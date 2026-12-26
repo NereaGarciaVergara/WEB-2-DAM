@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>RETO 1</title>
+        <style>
+            button{
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <p id="resultado"></p>
+        <button id="hola">¡Hola, evento!</button>
+        <button id="cambiarFondo">Cambiar fondo</button>
+
+        <script>
+            let hola=document.getElementById("hola");
+            let cambiarFondo=document.getElementById("cambiarFondo");
+            let resultado=document.getElementById("resultado");
+
+            hola.onclick=function(){
+                resultado.textContent="¡Hola!, has hecho click en el boton.";//EL TEXTCONTENT NO TIENE PARENTESISSSS!!!!!!1
+            }
+
+            cambiarFondo.onclick=function(){
+                document.body.style.backgroundColor="pink";
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>ej3</title>
+    </head>
+    <body>
+        <form id="formulario">
+            <input id="email">
+            <button type="submit" id="boton">ENVIAR</button>
+            <p id="mensaje"></p>
+        </form>
+        <script>
+            let formulario=document.getElementById("formulario");
+            let email=document.getElementById("email");
+            let boton=document.getElementById("boton");
+            let mensaje=document.getElementById("mensaje");
+
+            formulario.onsubmit=function(){
+                if(email.value.trim()===""){
+                    mensaje.textContent="ERROR";
+                    mensaje.style.color="red";
+                    return false;
+                }else{
+                    mensaje.textContent="ENVIADO";
+                    mensaje.style.color="green";
+                }
+                
+            }
+        </script>
+    </body>
+</html>

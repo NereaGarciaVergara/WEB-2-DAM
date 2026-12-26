@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>ej9</title>
+    </head>
+    <body>
+        <p id="mensaje"></p>
+        <button id="boton">PULSA AQUI</button>
+        <script>
+            let frase=["Eres la mejor", "Tu puedes con todo", "Vas a sacarte el curso", "A parte de lista guapa"];
+            let boton=document.getElementById("boton");
+            let mensaje=document.getElementById("mensaje");
+            let contador=0;
+
+            boton.onclick=function(){
+                mensaje.textContent=frase[contador];
+                contador++;
+                if(contador>frase.length){
+                    contador=0;
+                }
+                mensaje.style.color="pink";
+            }
+        </script>
+    </body>
+</html>

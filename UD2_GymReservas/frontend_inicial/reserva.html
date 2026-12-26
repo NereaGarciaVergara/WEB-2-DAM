@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nueva reserva - GymReservas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body id="pagina-reserva">
+  <header>
+    <h1>GymReservas</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="reserva.html">Nueva reserva</a>
+      <button type="button" class="boton-salir">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Reservar una clase</h2>
+    <p id="bienvenida-reserva"></p>
+    <form id="form-reserva" novalidate>
+      <p><label for="nombre">Nombre:</label><br>
+      <input id="nombre" name="nombre" type="text" maxlength="80" required></p>
+
+      <p><label for="correo-reserva">Correo:</label><br>
+      <input id="correo-reserva" name="email" type="email" readonly></p>
+
+      <p><label for="tipo">Actividad:</label><br>
+      <select id="tipo" name="tipo" required>
+        <option value="">Selecciona una actividad</option>
+        <option value="yoga">Yoga (10 €/plaza)</option>
+        <option value="pilates">Pilates (8 €/plaza)</option>
+        <option value="spinning">Spinning (9 €/plaza)</option>
+        <option value="funcional">Entrenamiento funcional (12 €/plaza)</option>
+      </select></p>
+
+      <p><label for="fecha">Fecha:</label><br>
+      <input id="fecha" name="fecha" type="date" required></p>
+
+      <p><label for="hora">Hora:</label><br>
+      <select id="hora" name="hora" required>
+        <option value="">Selecciona un horario</option>
+        <option value="08:00">08:00</option>
+        <option value="10:00">10:00</option>
+        <option value="17:00">17:00</option>
+        <option value="19:00">19:00</option>
+      </select></p>
+
+      <p><label for="unidades">Número de plazas (1-5):</label><br>
+      <input id="unidades" name="unidades" type="number" min="1" max="5" step="1" value="1" required></p>
+
+      <fieldset>
+        <legend>Complementos</legend>
+        <label><input type="checkbox" name="extras" value="esterilla"> Esterilla (+2 € por reserva)</label><br>
+        <label><input type="checkbox" name="extras" value="agua"> Agua (+1,50 € por plaza)</label>
+      </fieldset>
+
+      <p><label for="comentarios">Comentarios (opcional):</label><br>
+      <textarea id="comentarios" name="comentarios" maxlength="200" rows="3"></textarea><br>
+      <small id="contador-comentarios">0 / 200</small></p>
+
+      <p><strong>Total: <span id="precio-total">0,00 €</span></strong><br>
+      <small id="detalle-precio">Selecciona una actividad.</small></p>
+      <p id="mensaje-reserva" class="error" role="alert" hidden></p>
+      <button type="submit">Confirmar reserva</button>
+      <button type="reset">Limpiar formulario</button>
+    </form>
+  </main>
+  <footer><p>GymReservas · Proyecto de prácticas de 2.º DAM</p></footer>
+</body>
+</html>

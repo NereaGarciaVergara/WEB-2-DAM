@@ -1,0 +1,37 @@
+[
+  {
+    "fecha": "2026-12-16",
+    "tipo": "yoga",
+    "unidades": 3
+  },
+  {
+    "fecha": "2026-12-15",
+    "tipo": "pilates",
+    "unidades": 5
+  },
+  {
+    "fecha": "2026-12-13",
+    "tipo": "funcional",
+    "unidades": 1
+  },
+  {
+    "fecha": "2026-12-15",
+    "tipo": "pilates",
+    "unidades": 1
+  },
+  {
+    "fecha": "2026-12-15",
+    "tipo": "pilates",
+    "unidades": 1
+  },
+  {
+    "fecha": "2026-12-21",
+    "tipo": "yoga",
+    "unidades": 3
+  },
+  {
+    "fecha": "2026-12-21",
+    "tipo": "yoga",
+    "unidades": 3
+  }
+]

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicios JS - UD1_AC4</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 750px;
+      margin: 30px auto;
+      padding: 0 16px;
+      background: #f5f7fb;
+      color: #222;
+      line-height: 1.5;
+    }
+    h1 { color: #2b4c9a; font-size: 1.5em; }
+    .fila { display: flex; gap: 10px; flex-wrap: wrap; }
+    select, button {
+      font-size: 1em;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #aab;
+    }
+    button {
+      background: #2b4c9a;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover { background: #1d3670; }
+    .caja {
+      margin-top: 18px;
+      padding: 12px 16px;
+      border-radius: 8px;
+    }
+    #enunciado { background: #e8f0ff; border-left: 5px solid #2b4c9a; }
+    #estado    { background: #eef8ee; border-left: 5px solid #2e8b57; }
+    #error     { background: #ffecec; border-left: 5px solid #d33; color: #a00; display: none; }
+    .oculto { display: none; }
+  </style>
+</head>
+
+<body>
+  <h1>Ejercicios básicos de JavaScript (UD1_AC4)</h1>
+
+  <div class="fila">
+    <select id="selector">
+      <option value="">-- Elegir ejercicio --</option>
+    </select>
+    <button id="ejecutar">▶ Ejecutar</button>
+  </div>
+
+  <div id="enunciado" class="caja oculto"></div>
+  <div id="estado" class="caja">Elige un ejercicio y pulsa <b>Ejecutar</b>.</div>
+  <div id="error" class="caja"></div>
+
+  <script>
+    // Lista de ejercicios: archivo + resumen del enunciado
+    const ejercicios = [
+      ["ej1_prompt.js", "Ej 1 - Condicionales y prompt", "Pide la edad y dice si es mayor de edad, adolescente o niño. Error si no es un número."],
+      ["ej2_for.js", "Ej 2 - FizzBuzz", "Del 1 al 10: Fizz (múltiplo de 3), Buzz (de 5), FizzBuzz (de ambos). Una sola alert."],
+      ["ej3_for.js", "Ej 3 - Suma acumulada", "Pide un número > 0 y suma desde 1 hasta él con un for."],
+      ["ej4_logicos.js", "Ej 4 - Operadores lógicos", "Pide dos edades: ambas, al menos una o ninguna mayor de edad (&& y ||)."],
+      ["ej5_comparacion.js", "Ej 5 - Comparación", "Compara el valor con 5 usando ==, === y === tras parseInt."],
+      ["ej6_incremento.js", "Ej 6 - Incremento", "Muestra el número original, con ++ y con --."],
+      ["ej7_ternario.js", "Ej 7 - Ternario", "Pide una nota: Aprobado o Suspenso con el operador ternario."],
+      ["ej8_switch.js", "Ej 8 - Switch", "Número del 1 al 3 → uno, dos, tres u opción no válida."],
+      ["ej9_cadenas.js", "Ej 9 - Cadenas", "Nombre: cuántas letras, en mayúsculas y en minúsculas."],
+      ["ej10_funcion.js", "Ej 10 - Función", "Función que suma dos números con return."],
+      ["ej11_arrays_basico.js", "Ej 11 - Arrays básico", "3 nombres con push: cantidad, primero y último."],
+      ["ej12_recorrer_array.js", "Ej 12 - Recorrer array", "Array de 5 números, todos multiplicados por 2."],
+      ["ej13_objeto_basico.js", "Ej 13 - Objeto", "Objeto libro con titulo, autor y anio."],
+      ["ej14_funcion_flecha.js", "Ej 14 - Función flecha", "Función flecha que devuelve el doble."],
+      ["ej15_break_continue.js", "Ej 15 - Break / Continue", "Salta negativos (continue) y para si es > 100 (break)."]
+    ];
+
+    const selector   = document.getElementById("selector");
+    const enunciado  = document.getElementById("enunciado");
+    const estado     = document.getElementById("estado");
+    const cajaError  = document.getElementById("error");
+    let scriptActual = null;
+
+    // Rellena el desplegable
+    ejercicios.forEach(function (ej) {
+      const opcion = document.createElement("option");
+      opcion.value = ej[0];
+      opcion.textContent = ej[1];
+      selector.appendChild(opcion);
+    });
+
+    // Al cambiar de ejercicio, muestra su enunciado
+    selector.addEventListener("change", function () {
+      const ej = ejercicios.find(e => e[0] === selector.value);
+      if (ej) {
+        enunciado.innerHTML = "<b>📄 " + ej[0] + "</b><br>" + ej[2];
+        enunciado.classList.remove("oculto");
+      } else {
+        enunciado.classList.add("oculto");
+      }
+    });
+
+    function mostrarError(texto) {
+      cajaError.style.display = "block";
+      cajaError.innerHTML = texto;
+    }
+
+    // Captura los errores que ocurran DENTRO de tu ejercicio
+    window.addEventListener("error", function (evento) {
+      if (evento.target && evento.target.tagName === "SCRIPT") return; // eso lo trata onerror
+      const archivo = (evento.filename || "").split("/").pop().split("?")[0];
+      mostrarError(
+        "❌ <b>Error en tu código</b><br>" +
+        "Archivo: <b>" + archivo + "</b> — línea <b>" + evento.lineno + "</b><br>" +
+        "Mensaje: <code>" + evento.message + "</code>"
+      );
+      estado.textContent = "El ejercicio se ha parado por un error.";
+    }, true);
+
+    // Botón Ejecutar (se puede pulsar varias veces seguidas)
+    document.getElementById("ejecutar").addEventListener("click", function () {
+      const archivo = selector.value;
+      cajaError.style.display = "none";
+
+      if (!archivo) {
+        estado.textContent = "Primero elige un ejercicio.";
+        return;
+      }
+
+      if (scriptActual) {
+        scriptActual.remove();
+      }
+
+      estado.textContent = "Ejecutando: " + archivo + " …";
+
+      const script = document.createElement("script");
+      // ?v=... obliga a cargar siempre la versión más reciente del archivo
+      script.src = archivo + "?v=" + Date.now();
+
+      script.onload = function () {
+        if (cajaError.style.display === "none") {
+          estado.textContent = "✅ " + archivo + " ha terminado sin errores.";
+        }
+      };
+
+      script.onerror = function () {
+        mostrarError(
+          "⚠️ No encuentro el archivo <b>" + archivo + "</b>.<br>" +
+          "Comprueba que está en la <b>misma carpeta</b> que index.html y que el nombre es exacto."
+        );
+        estado.textContent = "No se pudo cargar el ejercicio.";
+      };
+
+      document.body.appendChild(script);
+      scriptActual = script;
+    });
+  </script>
+</body>
+</html>

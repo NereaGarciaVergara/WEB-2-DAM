@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>RETO 7</title>
+    <style>
+        button {
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        input,
+        textarea,
+        select {
+            margin: 5px 0;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            font-family: Arial, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        button {
+            background-color: #0077b6;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Modo oscuro */
+        body.modoOscuro {
+            background-color: #2c3e50;
+            color: #fafafa;
+        }
+
+        body.modoOscuro button {
+            background-color: #fafafa;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Formulario de contacto</h2>
+
+    <form id="formulario">
+        <label for="nombre">Nombre:</label><br>
+        <input type="text" id="nombre"><br>
+
+        <label for="email">Correo electrónico:</label><br>
+        <input type="text" id="email"><br>
+
+        <label for="telefono">Teléfono:</label><br>
+        <input type="text" id="telefono"><br>
+
+        <label for="comentarios">Comentarios:</label><br>
+        <textarea id="comentarios" rows="4" cols="40" maxlength="50"></textarea><br>
+
+        <span id="contador">0 / 50</span><br>
+
+        <!-- Bloque de selección del desayuno -->
+        <fieldset>
+            <legend>Elige tu desayuno</legend>
+
+            <p><strong>Tipo de desayuno (precio base):</strong></p>
+            <label><input type="radio" name="tipo" id="cafe" value="3"> Café + tostada (3 €)</label><br>
+            <label><input type="radio" name="tipo" id="te" value="3.5"> Té + croissant (3.5 €)</label><br>
+            <label><input type="radio" name="tipo" id="zumo" value="4"> Zumo + bocadillo (4 €)</label><br>
+
+            <p><strong>¿Cuántas unidades quieres?</strong></p>
+            <select id="unidades">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+            </select><br>
+
+            <p><strong>Añade extras (1 € cada uno):</strong></p>
+            <label><input type="checkbox" class="extra"> Leche vegetal</label><br>
+            <label><input type="checkbox" class="extra"> Zumo adicional</label><br>
+            <label><input type="checkbox" class="extra"> Postre casero</label><br>
+
+            <p><strong>Precio total:</strong> <span id="precioTotal">0 €</span></p>
+
+            <button type="button" id="calcular">Calcular precio</button>
+        </fieldset>
+
+        <button type="submit" id="enviar" , disabled>Enviar</button>
+    </form>
+    <button id="modoOscuro">CAMBIAR MODO</button>
+
+    <script>
+        // ===================== RETOS 2, 3 y 4 (tu código) =====================
+        let formulario = document.getElementById("formulario");
+        let nombre = document.getElementById("nombre");
+        let email = document.getElementById("email");
+        let telefono = document.getElementById("telefono");
+        let comentario = document.getElementById("comentarios");//en este HTML el id lleva "s"
+        let contador = document.getElementById("contador");
+        let enviar = document.getElementById("enviar");
+
+        formulario.onsubmit = function (event) {
+            event.preventDefault();//para que no se reenvie el formulario
+            let textoNombre = nombre.value.trim();//para que lea lo que hay dentro de la caja
+            let textoEmail = email.value.trim();
+            let textoTelefono = telefono.value.trim();
+
+            if (textoNombre === "") {
+                alert("El nombre no puede estar vacio");
+            } else if (!textoEmail.includes("@")) {
+                alert("El correo tiene que tener @");
+            } else if (textoTelefono.length !== 9 || isNaN(textoTelefono)) {
+                alert("El telefono tiene que tener 9 numeros");
+            } else {
+                let confirmar = confirm("Estas seguro de enviar?");//con el confirm ya te sale una pestaña
+                if (confirmar) {
+                    alert("Preparando tu desayuno " + textoNombre);
+                }
+            }
+        }
+
+        comentario.oninput = function () {//el oninput se usa para ver algo que esta pasando en ese mismo momento
+            contador.textContent = comentario.value.length;//PARA LOS CONTADORES 
+        }
+
+        // ===================== RETO 6 =====================
+        function validar() {
+            let textoNombre = nombre.value.trim();//para que lea lo que hay dentro de la caja
+            let textoEmail = email.value.trim();
+            let textoTelefono = telefono.value.trim();
+
+            let nombreBien = textoNombre !== "";//si los campos estan bien
+            let emailBien = textoEmail.includes("@");
+            let telefonoBien = textoTelefono.length == 9 && !isNaN(textoTelefono);
+            enviar.disabled = !(nombreBien && emailBien && telefonoBien);//esto es para asocia que si esta mal no aparezca el boton
+        }
+        nombre.oninput = validar;//hay que llamar al metodo
+        email.oninput = validar;
+        telefono.oninput = validar;
+
+
+        // ===================== RETO 5 =====================
+        // Al hacer clic en el botón "calcular":
+        //   1. Detecta qué desayuno ha elegido (radio marcado) y su precio.
+        //      (Si no ha elegido ninguno, avisa con un alert.)
+        //   2. Multiplica ese precio por las unidades del <select>.
+        //   3. Suma 1 € por cada extra marcado.
+        //   4. Muestra el total en el <span id="precioTotal">.
+
+        let calcular = document.getElementById("calcular");
+        calcular.addEventListener("click", function () {
+            let tipo = document.querySelector('input[name="tipo"]:checked');//esto lo que hace es que seleccionamos todos los check
+            if (!tipo) {
+                alert("Selecciona un desayuno");
+                return;
+            }
+            let precioBase = parseFloat(tipo.value);
+            let unidades = Number(document.getElementById("unidades").value);
+            let extras = document.querySelectorAll(".extra:checked");
+            let precioExtra = extras.length;
+            let total = (precioBase * unidades) + precioExtra;
+            let precioTotal = document.getElementById("precioTotal");
+            precioTotal.textContent = total + " euros";
+
+
+        });
+
+         // ===================== RETO 7 =====================
+        let modoOscuro=document.getElementById("modoOscuro");
+        modoOscuro.onclick=function(){
+            document.body.classList.toggle("modoOscuro");
+        }
+
+
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,24 @@
+/* Estilos mínimos: se prioriza el HTML y el funcionamiento. */
+body {
+  font-family: Arial, sans-serif;
+  max-width: 760px;
+  margin: 25px auto;
+  padding: 0 18px;
+  line-height: 1.5;
+  color: #222;
+}
+header { border-bottom: 1px solid #bbb; padding-bottom: 12px; }
+nav { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+main { margin: 25px 0; }
+input, select, textarea, button { font: inherit; }
+input:not([type="checkbox"]), select, textarea { max-width: 100%; box-sizing: border-box; padding: 4px; }
+input[type="text"], input[type="email"], input[type="password"] { width: 300px; }
+textarea { width: 450px; }
+fieldset { max-width: 450px; }
+button { cursor: pointer; padding: 4px 10px; }
+.error { color: #a00000; font-weight: bold; }
+.nota { color: #555; font-size: 0.9rem; }
+dt { font-weight: bold; margin-top: 10px; }
+dd { margin-left: 18px; }
+footer { border-top: 1px solid #bbb; font-size: 0.85rem; color: #555; }
+[hidden] { display: none !important; }

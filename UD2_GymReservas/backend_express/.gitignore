@@ -1,0 +1,9 @@
+# === Dependencias instaladas con npm ===
+node_modules/
+
+# === Variables de entorno (más adelante) ===
+.env
+
+# === Archivos del sistema ===
+.DS_Store
+

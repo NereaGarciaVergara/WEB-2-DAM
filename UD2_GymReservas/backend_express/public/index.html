@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio - GymReservas</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body id="pagina-inicio">
+  <header>
+    <h1>GymReservas</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a id="enlace-acceso" href="login.html">Iniciar sesión</a>
+      <a id="enlace-reservar" href="reserva.html" hidden>Reservar</a>
+      <button id="boton-salir-inicio" type="button" hidden>Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Reserva de clases del gimnasio</h2>
+    <p>Consulta nuestras actividades y reserva una clase.</p>
+    <p id="saludo-inicio"></p>
+
+    <h3>Actividades disponibles</h3>
+    <ul>
+      <li>Yoga: 10 € por plaza.</li>
+      <li>Pilates: 8 € por plaza.</li>
+      <li>Spinning: 9 € por plaza.</li>
+      <li>Entrenamiento funcional: 12 € por plaza.</li>
+    </ul>
+    <p><a id="boton-principal" href="login.html">Iniciar sesión para reservar</a></p>
+    <p class="nota">Esta primera versión funciona sin servidor. No comprueba el aforo de las clases.</p>
+  </main>
+  <footer><p>GymReservas · Proyecto de prácticas de 2.º DAM</p></footer>
+</body>
+</html>

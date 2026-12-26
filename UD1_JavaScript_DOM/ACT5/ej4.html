@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>ej4</title>
+    </head>
+    <body>
+        <p id="texto"></p>
+        <button id="boton">PULSA</button>
+        <script>
+            let boton=document.getElementById("boton");
+            let texto=document.getElementById("texto");
+            let confirmar=false;
+
+            boton.onclick=function(){
+                if(confirmar===false){
+                    texto.textContent="HOLA";
+                    texto.style.color="green";
+                    confirmar=true;
+                }else{
+                    texto.textContent="ADIOS";
+                    texto.style.color="red";
+                    confirmar=false;
+                }
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>RETO 3</title>
+        <style>
+            button{
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <form id="formulario">
+            <label for="nombre">NOMBRE</label>
+            <input id="nombre" type="text">
+            <label for="email">EMAIL</label>
+            <input id="email" type="text">
+            <label for="telefono">TELEFONO</label>
+            <input id="telefono" type="text">
+            <textarea id="comentario" maxlength="50"></textarea>
+            <span id="contador"></span>
+            <button id="boton">ENVIAR</button>
+        </form>
+        <script>
+            let formulario=document.getElementById("formulario");
+            let nombre=document.getElementById("nombre");
+            let email=document.getElementById("email");
+            let telefono=document.getElementById("telefono");
+            let comentario=document.getElementById("comentario");
+            let contador=document.getElementById("contador");
+
+            formulario.onsubmit=function(event){
+                event.preventDefault();//para que no se reenvie el formulario
+                let textoNombre=nombre.value.trim();//para que lea lo que hay dentro de la caja
+                let textoEmail=email.value.trim();
+                let textoTelefono=telefono.value.trim();
+                
+
+                if(textoNombre===""){
+                    alert("El nombre no puede estar vacio");
+                }else if(!textoEmail.includes("@")){
+                    alert("El correo tiene que tener @");
+                }else if(textoTelefono.length!==9||isNaN(textoTelefono)){
+                    alert("El telefono tiene que tener 9 numeros");
+                }else{
+                    alert("Formulario enviado correctamente");
+                }
+            }
+
+            comentario.oninput=function(){//el oninput se usa para ver algo que esta pasando en ese mismo momento
+                contador.textContent=comentario.value.length;//PARA LOS CONTADORES
+            }
+
+        </script>
+    </body>
+</html>

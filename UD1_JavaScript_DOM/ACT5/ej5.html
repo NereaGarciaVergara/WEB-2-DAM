@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>EJ5</title>
+    </head>
+    <body>
+        <p class="texto">MIRA COMO CAMBIA EL TEXTO</p>
+        <button id="boton1">PULSA AQUI</button>
+        <button id="boton2">NO, PULSA AQUI</button>
+   
+        <script>
+            let boton1=document.getElementById("boton1");
+            let boton2=document.getElementById("boton2");
+            let texto=document.querySelector(".texto");
+
+            boton1.onclick=function(){
+                texto.style.color="red";
+                
+            }
+            boton2.onclick=function(){
+                texto.style.color="purple";
+                
+            }
+        </script>
+    </body>
+</html>

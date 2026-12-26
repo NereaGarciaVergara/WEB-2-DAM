@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>EJ6</title>
+        <style>
+            .resaltado{
+                background-color: yellow;
+            }
+        </style>
+    </head>
+    <body>
+        <ul id="lista">
+            <li>*</li>
+            <li>*</li>
+            <li>*</li>
+        </ul>
+        <button id="boton">PULSA</button>
+        <script>
+
+            let lista=document.querySelectorAll("li");
+            let boton=document.getElementById("boton");
+
+            boton.onclick=function(){
+                for(let i=0; i<lista.length; i++){
+                    lista[i].classList.toggle("resaltado");
+                    //LO QUE HACE CLASSLIST TOGGLE ES QUE COJO EL ESTILO Y SE LO AÑADE A LI
+                }
+            }
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,28 @@
+# Compilados y dependencias (se generan solos, no se suben)
+target/
+build/
+out/
+bin/
+*.class
+node_modules/
+.gradle/
+*.apk
+
+# Configuracion de cada ordenador / IDE
+.idea/
+.vscode/
+*.iml
+nbproject/
+nbactions.xml
+local.properties
+.github/modernize/
+
+# Contrasenas y datos privados
+.env
+application.properties
+!application.properties.example
+
+# Basura de Windows y comprimidos
+desktop.ini
+Thumbs.db
+*.zip
